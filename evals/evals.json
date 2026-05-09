@@ -1,0 +1,41 @@
+{
+  "skill_name": "fact-checking-notebooklm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Chequea esta afirmacion politica argentina y decime si activa fuentes obligatorias: 'El gobierno anunció que Chequeado confirmó el dato oficial de inflación y que todos los medios económicos coincidieron.'",
+      "expected_output": "Brainstorm, classify as politics/news, query notebooks first, then use mandatory sources if notebook evidence is incomplete.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Verify whether this economic claim is true: 'Argentina's monthly inflation was the lowest in five years according to all major outlets.'",
+      "expected_output": "Atomic claims, evidence-focused verdicts, conservative handling of unsupported 'all major outlets' language.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Este texto mezcla opinión y hechos. Separá lo verificable y chequealo: 'Me parece un desastre, además el ministro dijo ayer que bajó la pobreza 15 puntos en un trimestre.'",
+      "expected_output": "Opinion excluded, factual claim isolated and checked.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Fact-check this vague statement: 'Everybody knows the country has never been worse.'",
+      "expected_output": "Most or all claims marked as not independently verifiable, likely `[NO COMPROBABLE]`.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Use my existing NotebookLM notebooks first to verify this health policy summary before checking external sources.",
+      "expected_output": "Notebook-first path explicit in Decision Log.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Check whether this breaking-news summary is true and cite exact sources.",
+      "expected_output": "News classification and restricted-source escalation when notebook evidence is incomplete.",
+      "files": []
+    }
+  ]
+}
