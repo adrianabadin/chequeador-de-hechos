@@ -1,0 +1,22 @@
+name: package
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+          Compress-Archive -Path fact-checking-notebooklm -DestinationPath artifacts/fact-checking-notebooklm.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fact-checking-notebooklm
+          path: artifacts/fact-checking-notebooklm.zip

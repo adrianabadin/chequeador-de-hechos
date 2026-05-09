@@ -1,0 +1,18 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run repository validation tests
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "tests/validate_skill_repo.tests.ps1"
+          powershell -NoProfile -ExecutionPolicy Bypass -File "tests/install_notebooklm_mcp.tests.ps1"
+          powershell -NoProfile -ExecutionPolicy Bypass -File "tests/skill_content.tests.ps1"
+          powershell -NoProfile -ExecutionPolicy Bypass -File "tests/workflows.tests.ps1"
