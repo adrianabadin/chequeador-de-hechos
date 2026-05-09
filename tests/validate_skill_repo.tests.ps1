@@ -55,4 +55,13 @@ Set-Content -LiteralPath (Join-Path $validRoot 'evals\evals.json') -Value '{"ski
 & $validator -RootPath $validRoot -Quiet
 
 Remove-Item -LiteralPath $sandboxRoot -Recurse -Force
+
+$realReadme = Get-Content -LiteralPath (Join-Path $repoRoot 'README.md') -Raw
+if ($realReadme -notmatch 'notebooklm-mcp-cli') {
+    throw 'README.md must mention notebooklm-mcp-cli.'
+}
+if ($realReadme -notmatch 'optional final critique') {
+    throw 'README.md must explain optional final critique behavior.'
+}
+
 'PASS validate_skill_repo.tests.ps1'
